@@ -313,7 +313,24 @@ also uh set message you can do that off of the chat
 21:43
 messages and then we can also get rid of this permitting the chat ID because that
 21:48
-is risky uh if you ever have stuff like this that you accidentally permit into the
+is risky 
+
+```
+
+   # Only allow a list of trusted parameters through.
+    def message_params
+      params.expect(message: [ :chat_id, :body, :from_user ])
+    end
+##Cambio
+ # Only allow a list of trusted parameters through.
+    def message_params
+      params.expect(message: [ :body, :from_user ])
+    end
+```
+
+
+
+uh if you ever have stuff like this that you accidentally permit into the
 21:54
 pams it is risky because it allows someone to oh if they're smart enough
 21:59
@@ -345,7 +362,30 @@ it because I don't really need that may do with full light let
 23:22
 T and then let's just put a H1 for the chat name you can see which chat we're
 23:34
-on there we go that's a lot better already keep it simple a l Pam said I'm
+on there we go that's a lot better already keep it simple
+
+```
+<% content_for :title, "Showing chat" %>
+
+<div class="md:w-2/3 w-full">
+  <% if notice.present? %>
+    <p class="py-2 px-3 bg-green-50 mb-5 text-green-500 font-medium rounded-md inline-block" id="notice"><%= notice %></p>
+  <% end %>
+
+  <h1 class="font-bold text-4xl"><%= @chat.name %>t</h1>
+
+  <%= render @chat %>
+
+  <%= link_to "Edit this chat", edit_chat_path(@chat), class: "w-full sm:w-auto text-center rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
+  <%= link_to "Back to chats", chats_path, class: "w-full sm:w-auto text-center mt-2 sm:mt-0 sm:ml-2 rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
+  <%= button_to "Destroy this chat", @chat, method: :delete, form_class: "sm:inline-block mt-2 sm:mt-0 sm:ml-2", class: "w-full rounded-md px-3.5 py-2.5 text-white bg-red-600 hover:bg-red-500 font-medium cursor-pointer", data: { turbo_confirm: "Are you sure?" } %>
+</div>
+
+
+```
+
+
+ a l Pam said I'm
 23:40
 good and you thanks for the video of course I'm doing really good I'm excited that real Z is out I'm excited to talk
 23:47
@@ -363,7 +403,16 @@ to the messages path and then we can just end this off right
 24:22
 here uh so what this is going to do is it's actually going to load up or it's going to try to load up the messages
 24:28
-index page and find a matching turbo frame and what I'm what I want to do is
+index page and find a matching turbo frame
+
+
+```
+  <%=  turbo_frame_tag :messages, src: messages_path   %>
+
+```
+
+
+ and what I'm what I want to do is
 24:33
 I want to list all the messages you know underneath the chat so that's kind of the idea so if we go over to the Views
 24:41
@@ -375,7 +424,51 @@ this but I also kind of want the option to create a new message so maybe I'll wr
 24:59
 we can just do a turbo frame do grab all this content indent it and just like
 25:06
-that we have we're able to load up content from this page easily so if we
+that
+
+```
+
+<% content_for :title, "Chats" %>
+
+<div class="w-full">
+  <% if notice.present? %>
+    <p class="py-2 px-3 bg-green-50 mb-5 text-green-500 font-medium rounded-md inline-block" id="notice"><%= notice %></p>
+  <% end %>
+
+
+
+
+
+  <%=  turbo_frame_tag :messages do %>
+
+
+  <div class="flex justify-between items-center">
+    <h1 class="font-bold text-4xl">Chats</h1>
+    <%= link_to "New chat", new_chat_path, class: "rounded-md px-3.5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white block font-medium" %>
+  </div>
+
+  <div id="chats" class="min-w-full divide-y divide-gray-200 space-y-5">
+    <% if @chats.any? %>
+      <% @chats.each do |chat| %>
+        <div class="flex flex-col sm:flex-row justify-between items-center pb-5 sm:pb-0">
+          <%= render chat %>
+          <div class="w-full sm:w-auto flex flex-col sm:flex-row space-x-2 space-y-2">
+            <%= link_to "Show", chat, class: "w-full sm:w-auto text-center rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
+            <%= link_to "Edit", edit_chat_path(chat), class: "w-full sm:w-auto text-center rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
+            <%= button_to "Destroy", chat, method: :delete, class: "w-full sm:w-auto rounded-md px-3.5 py-2.5 text-white bg-red-600 hover:bg-red-500 font-medium cursor-pointer", data: { turbo_confirm: "Are you sure?" } %>
+          </div>
+        </div>
+      <% end %>
+    <% else %>
+      <p class="text-center my-10">No chats found.</p>
+    <% end %>
+  </div>
+  <%=  end %>
+  </div>
+
+
+```
+ we have we're able to load up content from this page easily so if we
 25:13
 reload it should make the request although oh we get the an error
 25:19
@@ -385,6 +478,18 @@ nested so it's actually expecting a chat before so we need to pass into chat we
 25:33
 actually have to change the url in a few places around the code let's start inside of the chat show
 25:40
+```
+
+
+
+
+
+
+
+
+```
+
+
 so instead of messages path it's actually chatore messages pad and you have to pass into
 25:47
 chat so that fixes that we reload uh we get that error because we
@@ -393,7 +498,14 @@ also have to change that URL on the index cuz it's no longer just message you ha
 26:02
 chat the chat variable said nice nice nice it is it's
 26:09
-really nice all right so we reload now we're on the messages page but I don't want to be here I wanted to be back on
+really nice all right so we reload
+
+```
+
+  <%=  turbo_frame_tag :messages, src: chat_messages_path(@chat)   %>
+```
+
+ now we're on the messages page but I don't want to be here I wanted to be back on
 26:15
 the chats Page look what happened now I get to have both The Best of Both Worlds
 26:21
