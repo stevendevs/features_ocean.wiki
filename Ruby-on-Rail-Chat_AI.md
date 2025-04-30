@@ -638,67 +638,73 @@ end
 
  but now let's
 test it out 
-
-
 so I'm going to come back in here make sure that we reload so that we
 get that new turbo stream and let's create a new
-
 message say I love real eight great my message
-38:43
 oh oh undefined method message because we're inside the message class there is
-38:50
 no method message feel like I've been saying message so many times that's what it's
-38:55
 like in rails uh so what I'm going to do is I'm passing self instead of the message
-39:04
 variable to reload let's try this one more
-39:10
 time uh go create
-39:16
-message and it did work it broadcasted although weirdly
-39:23
-enough it's missing the padding that's interesting very very
-39:31
+message and it did work it broadcasted although weirdly enough it's missing the padding that's interesting very very
 interesting I'm going to inspect let's see what happens we have this div ID messages oh
-39:37
 but we also have a turbo frame ID messages so that's the issue there's a naming
-39:44
 conflict which is fine that usually that is kind of what can be an issue
-39:51
 sometimes so to fix this uh obviously we could just change
-39:56
 this ID to be something else than the turbo frame or we could change the turbo frame name I'm just going to change the div ID
-40:04
 because it's kind of easier I'll just call it chat Das messages which should be
-40:10
 unique now inside the message model we can change the target to the chat Das
-40:15
-messages and this should work a lot better oh uh yeah another thing I kind
-40:22
+messages and this should work a lot better 
+
+
+## `El turbo_stream tiene que llamarse diferente a cualquier `
+
+
+oh uh yeah another thing I kind
 of want to do is put the newest message first which is different than iPhone
-40:28
 messaging of course but for this example it's kind of easier because the new message will pop up at the
-40:34
 top kind of like a social media sort of
-40:40
 feed so append will add it to the end we actually want to prepend
-40:46
 it prepend which means put it at the start can also go inside of this
-40:52
 messages index page we can order the messages so I want to make sure that the messages
-40:59
 are being displayed with the newest one first that's why I'm going to do the
-41:04
 order and set created app to
-41:10
-descending come back here now it'll show the newest message so if we want to say
-41:16
+descending come back here now it'll show the newest message 
+
+
+```
+
+
+  <div id="chat-message" class="overflow-y-auto h-50 bg-blue-300">
+    <% if @messages.any? %>
+      <% @messages.order(created_at: :desc).each do |message| %>
+
+        <div id="messages" data-controller="scroll" class="">
+          <%= render message %>
+         
+        </div>
+      <% end %>
+    <% else %>
+      <p class="text-center my-10">No messages found.</p>
+    <% end %>
+
+
+
+ <% end %>
+
+
+</div>
+```
+
+
+
+
+
+so if we want to say
 like hey someone boom We Now get the new message
-41:22
 that pretty cool uh I'm getting kind of tired of the blue
-41:28
 oh hold up L pitam said why with rails it's mandatory to reload before seeing
-41:34
+
 changes that's a good point so why like let's say in something
 41:40
 like react they have uh what is it called Fast reloading
