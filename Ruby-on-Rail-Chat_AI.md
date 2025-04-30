@@ -1,13 +1,5 @@
- so what's a good
-16:58
-way to test this probably just doing we can just do like a simple kind of blog boring blog app I don't
-17:07
-know or we could do a chat we could do a AI chat app that might be fun more fun than a than just a blog
-17:15
-app let's do that uh I'm going to do this doing scaffolding just to make it
-17:23
-faster because I don't want have to write all of those pages by hands we can scaffold a chat
-17:29
+ so what's a good way to test this probably just doing we can just do like a simple kind of blog boring blog app I don't know or we could do a chat we could do a AI chat app that might be fun more fun than a than just a blog app let's do that uh I'm going to do this doing scaffolding just to make it faster because I don't want have to write all of those pages by hands we can scaffold a chat
+
 
 ## Crear el proyecto de rails luego 
 ```
@@ -16,55 +8,34 @@ rails g scaffold chat name
 
 
 and maybe a chat just has doesn't really need to have anything maybe just a
-17:37
 name all right so we have the chat now let's do a Roy Street
-17:44
 scaffold for a message this is going to belong to a
-17:50
 chat and then it can have a body and we can also have a
-18:02
-
 ```
 rails g scaffold message chat:belongs_to body from_user
 ```
 
 just have like I'm not going to actually create a user model I'll just have like a from user field and I could set that
-18:09
 for whatever the name is from the user so we're going to keep this pretty
-18:16
 simple we have a chat model and a messages model and I'm going to migrate the
-18:24
 database
 ```
 rails db:migrate
 ```
 
  and let's start it up with bdev so it looks like it's running
-18:30
 properly and if we go over to Local Host 3000 the browser we'll see that we're
-18:36
 still just on the regular rail screen but we do have rails 8 version 8.0 that's pretty
-18:43
 cool what we need to do is go to config routes and set a route for the app so
-18:50
 I'm going to go down here to route and I'll set this to the chats index let's reload this is what it looks
-18:57
 like now so we can click create chat and like I said this is going to be
-19:02
 an AI chat app so I'm going to be talking to
-19:08
 AI so I'm going to create the chat this is what it looks like right now so we do have the
-19:15
 messages the URL for that is messages so we can create a message but this isn't
-19:20
 really configured right because we have like this chat field instead of just pulling it down from the chat so I'm
-19:26
 going to quickly edit the the routes and then load in the messages form to this
-19:31
 chats page to do that we're going to start in the in the routes to RB and I'm going to
-19:37
 do a nested resource so I'm going to copy the resources for messages and I'm going to add a do block here so what
-19:45
 this is doing is it's nesting the messages route inside of the chats
 ```
  resources :chats do 
@@ -73,21 +44,13 @@ this is doing is it's nesting the messages route inside of the chats
 ```
 
  so now we can make a
-19:51
 request to like SL chats one messages and you'll be able to access it
-19:58
 like this it's kind of nested we don't have to change the
-20:04
 structure of the controllers unless we want to but we I'm just going to keep it simple right now so now that we have
-20:11
 this nesting we can go to the messages controller and kind of update this to use the
-20:17
 nesting so instead of just listing all the messages we could list only the messages for that particular
-20:23
 chat but real quickly I'm going to go over to the modules chat RB and I need to add the association to the
-20:29
 message because the message belongs to a chat but the chat doesn't have the
-20:34
 association yet have to say the chat has many messages
 ```
 class Chat < ApplicationRecord
@@ -96,13 +59,9 @@ end
 ```
 
  just like that and if we
-20:41
 want the messages to destroy when the chat's destroyed we can do dependent
-20:46
 destroy we make sure the messages get cleaned up if we do want to delete the chat all right so now we can go back to
-20:55
 the messages controller and I'm going to quickly uh do this change change so first of all I'm going to add a before
-21:01
 action to set the chat 
 
 
@@ -112,11 +71,8 @@ action to set the chat
 ```
 
 and then down at the bottom in the private
-21:08
 section I'll add that set chat method chat is going to equal to chat
-21:14
 find from the prams ID we're going to look up that
-21:19
 particular chat set it to an instance variable
 ```
 
@@ -128,9 +84,7 @@ end
 
 
  and now we can use it in the rest of our code instead of saying
-21:25
 message. all we could say chat messages that all and just kind of go through and
-21:31
 replace all of these places that we were using the message module
 
 ### De esto 
@@ -331,37 +285,21 @@ is risky
 
 
 uh if you ever have stuff like this that you accidentally permit into the
-21:54
 pams it is risky because it allows someone to oh if they're smart enough
-21:59
 they could they could change the chat that the messages in which is not
-22:06
 great Lil Pam said hey hey what's going on bro welcome to the stream it's
-22:13
 awesome to have you here all right let's go back into our
-22:19
 code so we have this chat show page this is what it's looking like right now what
-22:24
 I want to do is I want to render the messages page kind kind of inside of it
-22:29
 and to do that I'll use a turbo frame turbo frames are I've been in
-22:38
 rails since rail 7 with hot wire they're pretty cool to
-22:44
 use I'm trying to think of where do I even want to put this I might have to rework the
-22:50
 UI but for right now I could probably oh yeah that's it's weird
-22:56
 because it's like Flex and then mix Auto I just don't know how these are even in
-23:01
 a line this this uh default code doesn't
-23:07
 make any sense so I'm tempted to just delete
-23:12
 it because I don't really need that may do with full light let
-23:22
 T and then let's just put a H1 for the chat name you can see which chat we're
-23:34
 on there we go that's a lot better already keep it simple
 
 ```
@@ -386,23 +324,13 @@ on there we go that's a lot better already keep it simple
 
 
  a l Pam said I'm
-23:40
-good and you thanks for the video of course I'm doing really good I'm excited that real Z is out I'm excited to talk
-23:47
-to all of you connect to the subscribers just have a good
-23:52
+good and you thanks for the video of course I'm doing really good I'm excited that real Z is out I'm excited to talk to all of you connect to the subscribers just have a good
 time all right so right under here uh let's do a turbo frame
-23:59
 tag we have to give it a name I'm G do
-24:04
 messages and what I'll do is I'll add a source which
-24:11
 means it will load up the source from a location automatically so I can set this
-24:16
 to the messages path and then we can just end this off right
-24:22
 here uh so what this is going to do is it's actually going to load up or it's going to try to load up the messages
-24:28
 index page and find a matching turbo frame
 
 
@@ -413,17 +341,11 @@ index page and find a matching turbo frame
 
 
  and what I'm what I want to do is
-24:33
 I want to list all the messages you know underneath the chat so that's kind of the idea so if we go over to the Views
-24:41
 messages index page this is where it's going to be looking for the matching
-24:46
 turbo frame so you'll notice right here we have this section for the messages so it might be a good idea to just wrap
-24:52
 this but I also kind of want the option to create a new message so maybe I'll wrap this to
-24:59
 we can just do a turbo frame do grab all this content indent it and just like
-25:06
 that
 
 ```
@@ -465,15 +387,10 @@ that
 
 ```
  we have we're able to load up content from this page easily so if we
-25:13
 reload it should make the request although oh we get the an error
-25:19
 undefined method messages path and the reason is remember how I was just in the routes I changed the the URLs to be
-25:27
 nested so it's actually expecting a chat before so we need to pass into chat we
-25:33
 actually have to change the url in a few places around the code let's start inside of the chat show
-25:40
 ```
 
 
@@ -502,13 +419,9 @@ actually have to change the url in a few places around the code let's start insi
 
 
 so instead of messages path it's actually chatore messages pad and you have to pass into
-25:47
 chat so that fixes that we reload uh we get that error because we
-25:53
 also have to change that URL on the index cuz it's no longer just message you have to also pass in the
-26:02
 chat the chat variable said nice nice nice it is it's
-26:09
 really nice all right so we reload
 
 ```
@@ -517,229 +430,219 @@ really nice all right so we reload
 ```
 
  now we're on the messages page but I don't want to be here I wanted to be back on
-26:15
 the chats Page look what happened now I get to have both The Best of Both Worlds
-26:21
 I get the chats page and the messages page all in one it's beautiful so that's what turbo frames are kind of like uh
-26:28
 they can be really cool although obviously you might want to change the UI CU it it's a little
-26:33
 silly but I don't mind it so now when I click new message this is also it's kind of
-26:40
 working but we just need to fix that method and actually we need to do a few
-26:45
 things so if we want to be able to navigate the same frame we would have we would add the
-26:51
 matching frame to the new page as well or we could have a nested frame
-26:58
 which might be a better idea because usually when you're in a chat and you go to add a new message you still want to
-27:04
 see the other messages just so you can kind of think about what you're going to say so it might be better to do a nested
-27:11
 frame but to do that we can add a second turbo frame tag and we can just call this like new
-27:17
 message add a do and end all right so now when we make
-27:25
 the request it's going to try to navigate just this tiny section which is good for us now we can go over
-27:31
 let's copy this code go over to the new and we could wrap I'll just wrap this whole thing
-27:38
 because that the code here is not too bad it's like 2/3 that's
-27:44
 good let's wrap it and then quickly we will need to update the
-27:49
 URLs we have to add the chat prefix and then pass in the chat variable let's do the same thing for the
-27:56
 form uh oh to fix this so we're expecting the model just
-28:01
 message uh to to set up or to let the form know about the nested
-28:08
 resource you can pass in a array and first of all we'll have the chat and
-28:15
 second we'll have the message now the form will know that it's supposed to have a nested route so that's pretty
-28:21
 helpful although we have to now pass in this chat variable oh and let's also delete this field for the chat ID
-28:28
-because we don't need that all right but back to the new we need to quickly add in the chat variable
-28:35
-here chat is chat and there we go uh let's go back to our chats page all
-28:42
-right and let's try to create a new message this is what happens we go to the new message page if we say back it
-28:48
-seems like it's working perfectly all right so cool now I could just put the body like hey what's up
-28:55
+because we don't need that all right but back to the new we need to quickly add in the chat variable here chat is chat and there we go uh let's go back to our chats page all
+right and let's try to create a new message this is what happens we go to the new message page if we say back it seems like it's working perfectly all right so cool now I could just put the body like hey what's up
 from user you just put your name so I'll just say Indigo and create all right uh
-29:02
 we are getting an error in the controller again it's the it's the URL kind of
-29:08
 thing so let's go over to the messages controller and we're going to take a look at the create action in
-29:13
 particular so this is fine where we are creating the message where we're running
-29:18
 into the issue is when we're trying to redirect to the message by itself which
-29:24
 means uh because this isn't right we have to also do you know the array
-29:30
 syntax except for I don't want to redirect to the message show page in my
-29:35
+
 chat setup I actually what I want to have happen oh look we're getting error oh me
-29:43
+
 go back to chat one oh I see we're getting an error because there is
-29:50
+
 chats uh yeah what I want to have happen after you create a message is it goes
-29:55
+
 back to the page where the where the form was initially which is the index page so instead of redirecting to
-30:01
 message we're going to redirect to chatore messages path no pass the chat
-30:07
 just like that and if there was an error I think rendering new is fine still so
-30:15
 cool uh so the error here is actually from the message
-30:22
 partial pretty sure messages index because down at this section if there is messages is going to
-30:28
 try to oh because there's a link let me delete that real quick and we can take a look at the message partial there's not
-30:35
 really yeah there's not anything that would break here the only thing we might want to get rid of is maybe the chat ID
-30:41
 we don't really need to show that we can show the body and then we can show who it's
-30:46
 from cool let's reload and this is our first message if we go back to our
-30:53
 chat's page this is what our chat looks like right now OB see this is this is pretty
-31:00
 ugly but it's just a start uh at least it's working so we have messages here then we can create a
-31:06
 new message and still view the old one actually let's call it let's say
-31:18
 pizza oh what happened so it redirected the form but
-31:24
 the turbo frame outside of it was never Reloaded because because we did that nested turbo
-31:30
 frame that's one downside uh but if we do reload we'll
-31:36
 see that we have our new pizza message very nice now quickly know what we can
-31:42
 do to make this a whole lot better let's just add a quick background border kind of thing on this message make it less
-31:50
 ugly I'll just straight up delete this inner content let add a class P4 rounded large
-31:59
 BG blue 500 text blue 50 and what we'll do is we'll have a
-32:04
 span where we can put the message
-32:11
 body and let's style this a little bit uh oh wait I already had styling so
-32:19
 that should be good there we go now it looks like an iPhone chat let me go back to the index let's
-32:26
 put some margin on this messages section we could also say Flex Flex call and add some gap between each
-32:34
 message that should be a little bit better cool hey what's up
-32:40
 pizza if I go and create a new message
-32:46
 uh what should I say shout out little
-32:54
 Pam creates a message you'll see this is where the problem comes in we're not getting the new message until we
-33:01
 reload so I want to fix that and the way that I want to fix it is actually by broadcasting the message which makes it
-33:09
 better if we have two screens anyways cuz let's say this was a multiplayer chat where you have like two
-33:16
 people viewing the chat so I'll show you what that would mean if I go to Local Host in a new browser go to the chat now
-33:23
 we're in two windows so wouldn't it be cool if we could talk to each other from these two windows so I'm over here like
-33:29
 maybe I'm not Indigo I'm
-33:34
 too I just like hey it should now show up over here but obviously it's not showing up on either of them uh we also
-33:42
 might want to add the name so we can see the difference in name so on that message
-33:48
 partial you could add like another piece of text
-33:55
 here where you put the message from
-34:02
 user cool now we can kind of see who it was
-34:07
 from so I might say from and then we could do ml Auto so it positions itself on the right
-34:15
 side although that didn't really seem to work we have to add Flex class on
-34:25
 this that's cool although I don't actually you know if I like that all the way over
-34:31
 there you can also put a time stamp say at and
-34:40
 then message. created at I'm might do some stf time which I
-34:48
 don't really remember so I'm going to quickly look up time generator
-34:58
 to help me come up with a surf time so I want it to look like [Music]
-35:11
 800m so it looks something like this we can easily just copy this code that's
-35:16
 what I like about that website come back in here and drop it right on the created
-35:21
 app we now have a perfectly formatted Tim stamp right
-35:32
-cool all right so what I was thinking mostly is now I want to just update both Pages after you create a new message so
-35:39
+cool
+
+
+```
+
+  <%= message.created_at.in_time_zone.strftime("%I:%M%P, %B %Y") %>
+```
+
+## `app/views/messages/index.html.erb`
+
+ all right so what I was thinking mostly is now I want to just update both Pages after you create a new message so
+
 that it's more like a real- Time chat and to do that it's pretty simple let's just go back to the index
-35:47
 page on the messages and I'm going to set up a turbo Stream So inside of this
-35:53
 turbo frame for messages I'm going to do a turbo stream from and let's actually
-36:00
 stream from the chat namespace
-36:05
-messages Pam say cool yeah this is going to be really cool so what we're doing is
-36:11
+messages Pam say cool yeah this is going to be really cool 
+
+
+
+```
+
+<div class="w-full h-16">
+  <% if notice.present? %>
+    <p class="py-2 px-3 mb-5 text-green-500 font-medium rounded-md inline-block" id="notice"><%= notice %></p>
+  <% end %>
+
+
+<%= turbo_frame_tag :messages do %> 
+
+
+  <div id="chat-message" class="overflow-y-auto h-50 bg-blue-300">
+    <% if @messages.any? %>
+      <% @messages.order(created_at: :desc).each do |message| %>
+
+        <div id="messages" data-controller="scroll" class="">
+          <%= render message %>
+         
+        </div>
+      <% end %>
+    <% else %>
+      <p class="text-center my-10">No messages found.</p>
+    <% end %>
+
+
+
+ <% end %>
+
+
+</div>
+
+<%= turbo_stream_from @chat, :messages  %>
+<%= turbo_frame_tag :new_message do  %> 
+ <div class="flex justify-between items-center">
+   <h1 class="font-bold text-4xl">Messages</h1>
+   <%= link_to "New message", new_chat_message_path(@chat), class: "rounded-md px-3.5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white block font-medium" %>
+ </div>
+<% end %>
+
+```
+
+
+so what we're doing is
 we're loading up a turbo stream inside of a turbo frame which that in itself is pretty
-36:18
 cool uh yeah so now that we have streaming we can broadcast messages to
-36:24
-it which means we can Target this messages uh div right here put in a new message
-36:30
+it which means we can Target this messages uh div right here
+
+```
+
+id="messages"
+
+```
+
+
+ put in a new message
 whenever one is created and that's what we're going to be doing so what we're going to do is go over to the modeles
-36:36
 message RB and I'm going to add an after create
-36:42
 commit and we're going to
-36:47
 broadcast new message there is actually a helper built into rails which allows you to just say
-36:54
 broadcast instead I don't really use it though cuz it's kind of like less
-37:00
 intuitive I guess than just doing something like this CU this seems super easy to me just
-37:07
 to have like a after create so after any message is committed or created we're
-37:13
 going to immediately broadcast we can say is
-37:19
 broadcast append to we're going to Target the chat messages that's going to be the turbo
-37:26
 stream actually the target is going to be the ID that we're targeting so I'm
-37:32
+
 going to use the messages div because on the messages index page that's the div that has the ID of messages that's
-37:39
 holding all the messages and then what we're going to do is I'm going to pass in a
-37:46
 partial which will be messages SL message partial which is defined right
-37:53
-over here cool we're going to broadcast pass that in and that message partial it
-38:00
-needs the message variable to do that we can pass in the
-38:06
+over here cool
+
+
+ we're going to broadcast pass that in and that message partial it
+needs the message variable 
+
+## `app/view/messages/_messages.html.erb`
+```
+<div id="<%= dom_id message %>" class="w-full  sm:w-auto my-5 space-y-5">
+```
+
+to do that we can pass in the
 locals section and we'll set message through
-38:12
 message just like this so that's all the code that you really need and I'm pretty
-38:18
-confident that this will work to broadcast new messages but now let's
-38:23
-test it out so I'm going to come back in here make sure that we reload so that we
-38:28
+confident that this will work to broadcast new messages
+
+```
+
+class Message < ApplicationRecord
+  belongs_to :chat
+after_create_commit :broadcast_new_message
+
+def broadcast_new_message
+broadcast_prepend_to(chat, :messages, target: "chat-message", particial: "messages/message", locals: { message: self})
+end
+
+
+end
+
+```
+
+
+
+ but now let's
+test it out 
+
+
+so I'm going to come back in here make sure that we reload so that we
 get that new turbo stream and let's create a new
-38:37
+
 message say I love real eight great my message
 38:43
 oh oh undefined method message because we're inside the message class there is
@@ -4101,3 +4004,73 @@ mean it's pretty good I haven't even got to do the deploy yet but I'll be back o
 soon like very soon I love being on here it's been awesome day see a bit bro all right bro
 4:02:35
 appreciate that all right
+
+
+
+
+
+# Título Principal (H1)
+
+## Subtítulo (H2)
+
+### Sub-subtítulo (H3)
+
+Texto normal.  
+Este es un párrafo con un **texto en negrita**, *texto en cursiva*, y ***ambos estilos***.
+
+---
+
+### Lista ordenada
+
+1. Primer elemento
+2. Segundo elemento
+3. Tercer elemento
+
+### Lista desordenada
+
+- Elemento A
+- Elemento B
+  - Sub-elemento B1
+  - Sub-elemento B2
+- Elemento C
+
+---
+
+### Enlace
+
+[Ir a OpenAI](https://www.openai.com)
+
+---
+
+### Imagen
+
+![Texto alternativo](https://via.placeholder.com/150)
+
+---
+
+### Código en línea
+
+El comando `ls -la` muestra archivos ocultos.
+
+---
+
+### Bloque de código
+
+```python
+def saludar(nombre):
+    print(f"Hola, {nombre}!")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
