@@ -296,22 +296,15 @@ and everything and a nice button so I think it looks pretty good although one th
 are really small that's one thing I noticed is in the new version of Tailwind they don't add the form styling
 by default so there's supposed to be this plugin for Tailwind that's called like forms and it makes these fields I
 guess like look a little bit better and I was relying on that in the gem so I want to see if I can add that
-back so I'm going to look up add forms plugin to tnd for
-cuz it looks like it
-changed it says it isn't available in V4 that's
-silly see let's
-see yeah honestly I have no idea how do we do this
-everything resides in the app CSS file all right let's see if I could have one of those let's go to app assets we have
-a Tailwind application file okay and we're importing Tailwind
-CSS oh we also have a Styles Sheets file application that's just blank that's interesting how would I add
-the plugin for forms it's saying that you could add it like this at plugin T1 CSS forms so I'll
+back so I'm going to look up add forms plugin to form
+
 try to add this into our code although already I'm getting some errors I don't think it likes
-that wait but when I reload it actually worked guys it worked see now these fields are way
-bigger so I guess that's all you have to do and then you can just ignore the highlighting that happens with vs code
-because this does work okay that looks pretty good so now if
-we're going to create an account it should work so I'm just going to create a little test account and verify that
-this does work so we signed up and then after signing up you get sent over to the dashboard page so that is perfect
-that's just how we want it to work although one thing is that there are a few things that Discord has that we
+that 
+```
+
+@plugin "@tailwindcss/form"; 
+```
+
 haven't implemented in our app yet for example the biggest thing that I was thinking about is the username of course
 you have to set a username when you're setting up for Discord and that's what people are going to see as like your username name they actually have a
 display name field too so you might have two like a display name and a username but we could keep it simple and
