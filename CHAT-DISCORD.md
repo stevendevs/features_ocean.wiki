@@ -169,13 +169,13 @@ inside of the views whatever the path is so it's inside the layouts folder
 
 ``` 
  <body>
+  <body>
 
-   <%= render "layout/alerts" %>
+   <%= render "layouts/alerts" %>
     <main class="">
       <%= yield %>
     </main>
   </body>
-
 ```
 
 
@@ -232,22 +232,59 @@ app all right so now that we have this dashboard page created we're not going
 to really mess with that just yet what I'm actually going to do is I'm going to continue on a device
 setup so now that we have we finished the Necessities that it needed ex
 setting the root adding the alerts now what I'm going to do is I'm going to generate the user model because
-we haven't done that yet so to generate that we're going to type ra defies and
+we haven't done that yet so to generate that we're going to type 
+```
+rails g devise User
+```
+ and
 we're going to put the name of the model and I think I'll just call it user just keep it really simple then we can
 press enter what this is going to do is it's going to add the route or actually add the routes for signing in as a user
 signing up it's also going to add the user model and finally it's going to create the database table for
-users so to finalize this all we have to do is migrate the database with rails DB
+users so to finalize this all we have to do is migrate the database 
+```
+rails db:migrate
+```
+
+
+with rails DB
 migrate and we now have users in our app okay so now we'll go ahead and
 restart the server and we can go back to the browser give it a Reload and you'll notice that nothing has changed but if
-we go into the URL and head over to users /ignore in you'll notice that we
+we go into the URL and head over to 
+```
+http://localhost:3000/users/sign_up
+
+```
+
+
+ in you'll notice that we
 do have a sign in page page although one thing is that sign in page is very ugly
 by default with theise like you basically can't even tell that this is a sign in page it's just like a bunch of
 random text and kind of like invisible Fields so what we can do is I created a
 gem to kind of fix this problem and to create a default starting point for
 devise user accounts but styling it with tail and CSS so what we can do is let's
-go back in the terminal and I'm going to add my gem so we're going to do bundle ad Tailwind
+go back in the terminal and I'm going to add my gem so we're going to do
+
+
+```
+bundle add tailwind_devise
+```
+
+
+
 device this is going to add the Tailwind device Gem and then finally we can run
-rails G Tailwind device views to generate those views now if you don't
+rails G Tailwind device views 
+
+
+
+
+```
+rails g tailwind_devise:views
+```
+
+
+
+
+to generate those views now if you don't
 want to even use Tailwind or you just want to style it yourself there is the option to just run rails G device colon
 views this will what it'll do is it'll copy the blank views like for all of
 this stuff into your app and then you can Pur L customize it but I think if you're already using Tailwind device or
