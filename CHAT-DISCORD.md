@@ -300,8 +300,8 @@ back so I'm going to look up add forms plugin to form
 
 try to add this into our code although already I'm getting some errors I don't think it likes
 that 
-```
 
+```
 @plugin "@tailwindcss/form"; 
 ```
 
@@ -311,27 +311,25 @@ display name field too so you might have two like a display name and a username 
 just use a username for now so I'm actually going to sign out
 and to sign out we don't even have an option to sign out so I'm going to quickly add a link so I can sign out so
 to do that let's go over to the app views let's just go to the layouts application and let's might as well just
-put a little nav bar in real quick what I'll do is I'll render another partial over the or on top of the alerts I'm
-going to call this now bar so we're going to render layout SL navbar and
-then we're going to need to create that matching partial file so over in the layouts folder I'm going to create a new
-file I'll call thisor NAB bar. html. earb and inside of the Navar I'll just
-add very very simple code I'll say with full give it like a height of 16 and
-I'll give it a dark background just so we can see it right now I'll also do a flex justify
-Center then what I'm going to do is I'm going to have a second level div inside of it where we can add a Max width I'll
-say like Max width 5xl and I'll do actually we don't need to do MX Auto because we're already using Flex to
-Center this div but what we can do is we can add flex and I'll say item Center
-and justify between which means whatever elements are inside of this div it's going to push it to opposite sides so
-inside of the div what we'll have is we'll first have a link just to like go to the whatever the root path is so
-usually that just says like home and this will go to root path or you can just put
-slash so if you wanted to do like string slash that would work too or we could just say root path like this and then
-I'll add just a little styling and then let's go ahead and reload and make sure that this is even
-up correctly all right and it's totally working just like how I expected it so if we click home that would bring us
-home and then what I was thinking is for right now I'll just add a little button to sign out so what we'll do is We'll
-add a link to say sign out and this going to go to
-destroy user session path this will destroy the user session and sign them
-out and as far as styling I guess I'll just do like a
-little let's do a gray background some
-padding rounded although this is definitely extra we don't need all of this because I'm probably just going to get rid of this button anyways once we
+put a little nav bar `app/views/layout/application.html.erb` 
+
+
+```
+  <body>
+   <%= render "layouts/navbar" %>
+   <%= render "layouts/alerts" %>
+    <main class="">
+      <%= yield %>
+    </main>
+  </body>
+
+```
+
+
+
+
+
+y extra we don't need all of this because I'm probably just going to get rid of this button anyways once we
 continue in the series or continue in the video I guess and then what we're going to need to do is to make this actually create or to
 make this send the correct request that device is expecting we have to change
 the turbo method to send a delete request instead of the default get request that a link usually would send
