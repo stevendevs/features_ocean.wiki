@@ -771,7 +771,31 @@ way to do it so now since we already have created the account and we didn't
 30:55
 run this code I'm just going to manually run this method and make sure that it works from the
 31:00
-console so I'll just stop the server real quick and open up the console with realc and I'll just say user. last.
+console
+```
+
+class User < ApplicationRecord
+  # Include default devise modules. Others available are:
+  # :confirmable, :lockable, :timeoutable, :trackable and :omniauthable
+  devise :database_authenticatable, :registerable,
+         :recoverable, :rememberable, :validatable
+
+  before_validation :set_user_numbers, if: -> { !user_numbers.present? }
+
+
+  has_one_attached :avatar
+private
+
+  def set_user_numbers
+    other_users_with_same_username = User.where("lower(username) like lower(?)", "%#{username}%")
+    self.user_numbers = other_users_with_same_username.count + 1
+  end
+end
+```
+
+
+
+ so I'll just stop the server real quick and open up the console with realc and I'll just say user. last.
 31:08
 saave and it should automatically try to create or set the user numbers but we
 31:14
@@ -787,13 +811,42 @@ it's blank or if it's anything like that then we can retest this but first we ha
 31:48
 actually a method that we can run called reload with exclamation point which will reload all of our code so we get the new
 31:55
-stuff without actually leaving the rails console then we can just rerun that same code
+stuff without actually leaving the rails console
+
+
+
+
+```
+reload!
+
+```
+
+
+
+ then we can just rerun that same code
 32:01
 Save the Last user and it looks like it did update the user which means that it
 32:06
 probably did work so I just want to check the user. last and see what we have so I'm going to take a look we have
 32:14
-user numbers check it out it actually said it two because we're using count do
+user numbers check it out 
+
+
+
+```
+User.last.save
+
+```
+
+
+```
+User.last
+
+```
+
+
+
+it actually said it two because we're using count do
 32:19
 count plus one just to be safe and I think that's still a good way of doing it so that's my user numers is two and
 32:27
@@ -819,7 +872,18 @@ incognito loading up local host and then creating a new user account
 33:29
 so let's do that real quick I'm going to use the same username
 33:35
-Indigo sign up okay wait that's so weird okay now now
+Indigo sign up 
+
+
+
+```
+
+ <span class="text-xl text-gray-100 "> <%= current_user.username %># <%= current_user.user_numbers %>   </span> 
+
+```
+
+
+okay wait that's so weird okay now now
 33:42
 we get the number one which is interesting and I think I know what's
 33:48
@@ -865,7 +929,25 @@ both of these so we can go lowercase for each one and to do that we can just wra
 35:54
 this in the lower so we do lower username and then lower the question mark and I think this should work pretty
 36:02
-well so I'm going to go ahead and test this in the console so I'm going to open up RC and
+well so I'm going to go ahead and test this in the console so I'm going to open up RC
+
+
+```
+rails c
+
+```
+
+```
+User.where("lower(username) like lower(?)", "%#{username}%")
+```
+
+```
+./bin/dev
+
+```
+
+
+ and
 36:08
 I'm going to set username equal to Indigo that's the user that I have and then I'm going to run this query and see
 36:14
