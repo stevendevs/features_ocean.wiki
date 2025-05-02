@@ -671,7 +671,26 @@ thing I'm going to do is I'm going to add a
 27:11
 span let's do a little bit of stying and then I'll print
 27:18
-out the current user. username I'm going to reload and boom we
+out the current user. 
+
+
+ <div class="max-w-5xl w-full flex items-center justify-between"> 
+    <%= link_to "Home", root_path, class: "text-xl text-gray-100" %> 
+    <%= link_to "Sign out", destroy_user_session_path, 
+        method: :delete, 
+        class: "text-xl text-gray-100",
+        data: { turbo_method: :delete } if current_user %> 
+  </div > 
+
+
+
+
+
+
+
+
+
+username I'm going to reload and boom we
 27:24
 got the username showing up so that means it did work we were able bble to create our
 27:30
