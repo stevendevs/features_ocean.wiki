@@ -674,19 +674,30 @@ span let's do a little bit of stying and then I'll print
 out the current user. 
 
 
- <div class="max-w-5xl w-full flex items-center justify-between"> 
+```
+<div class="w-full h-16 bg-gray-500 flex justify-center"> 
+  <div class="max-w-5xl w-full flex items-center justify-between"> 
     <%= link_to "Home", root_path, class: "text-xl text-gray-100" %> 
+
+
+ <% if current_user %>
+
+ <div class="flex items-center grap-4"> 
+ <span class="text-xl text-gray-100 "> <%= current_user.username %>  </span> 
+
     <%= link_to "Sign out", destroy_user_session_path, 
         method: :delete, 
         class: "text-xl text-gray-100",
         data: { turbo_method: :delete } if current_user %> 
-  </div > 
+  </div> 
+  
+ <% end %>
+
+  </div> 
+</div>
 
 
-
-
-
-
+```
 
 
 
