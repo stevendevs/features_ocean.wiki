@@ -1117,7 +1117,10 @@ switch that up we can say
 
 
 ```
-belongs_to :owner, class_name: "User"
+class Server < ApplicationRecord
+  belongs_to :owner, class_name: "User"
+end
+
 ```
 
 
@@ -1157,7 +1160,7 @@ class User < ApplicationRecord
   before_validation :set_user_numbers, if: -> { !user_numbers.present? }
 
   has_many :owned_servers, class_name: "Server", foreign_key: "owner_id"
-  has_one_attached :avatar
+
 private
 
   def set_user_numbers
