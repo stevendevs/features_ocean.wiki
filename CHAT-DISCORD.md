@@ -1077,7 +1077,7 @@ owner's table
 
 
 ```
-t.belongs_to :owner, null: flase, foreing_key_ { to_table: :user }
+t.belongs_to :owner, null: false, foreign_key: { to_table: :users }
 
 ```
 
