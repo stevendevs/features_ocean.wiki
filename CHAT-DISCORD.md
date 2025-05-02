@@ -951,21 +951,51 @@ User.where("lower(username) like lower(?)", "%#{username}%")
 36:08
 I'm going to set username equal to Indigo that's the user that I have and then I'm going to run this query and see
 36:14
-what happens and boom just like that we have the two users even though they had different capitalization our query did
+what happens
+
+```
+username = "kevin"
+
+```
+
+
+
+ and boom just like that we have the two users even though they had different capitalization our query did
 36:22
-work that is just awesome so I'm going to exit out of here and I think we're good to go guys that
+work that is just awesome 
+
+```
+
+User.where("lower(username) like lower(?)", "%#{username}%")
+
+```
+
+
+so I'm going to exit out of here and I think we're good to go guys that
 36:28
 was just like one little small thing that I noticed not a really big deal but
 36:34
 it could be important later yeah I think from now from now on we're good to
 36:42
-go okay so now that we have our user account set up and we're able to sign in
+go okay
+
+
+```
+username 
+
+```
+
+
+
+
+ so now that we have our user account set up and we're able to sign in
 36:47
 we also have the whole user numbers thing configured that is really awesome
 36:53
-and now we're going to move on to the next step which is going to be users having the ability to create servers so
-37:01
-that's something that we haven't done yet and what I'll probably do is I'll just like change the styling on this dashboard page to make it look a little
+and now we're going to move on to the next step which is going to be users having the ability to
+
+## create servers
+ so that's something that we haven't done yet and what I'll probably do is I'll just like change the styling on this dashboard page to make it look a little
 37:08
 bit more like how Discord or like a chat platform might be so I'm almost thinking
 37:13
@@ -1005,7 +1035,19 @@ will add to allow users to join a server so I think this looks good I
 38:58
 don't really think there's much else that we could add to servers right now so what I'm going to do is I'll press
 39:03
-enter to generate this and it's going to do a bunch of stuff it's actually going to create the migrations the model the
+enter
+
+
+
+```
+rails g scaffold server name owner:belongs_to 
+
+```
+
+
+
+
+ to generate this and it's going to do a bunch of stuff it's actually going to create the migrations the model the
 39:10
 routes the controllers and everything so that's what I like about scaffolds but now one quick thing I'm
 39:17
@@ -1029,11 +1071,41 @@ never remember this I'm going to guess it's two table and then when we migrate i
 40:13
 we're going to say for and key two table users so now it knows that it should look for a user's table instead of an
 40:19
-owner's table now we can go back into the terminal and run reals DB migrate do
+owner's table 
+
+
+
+
+```
+t.belongs_to :owner, null: flase, foreing_key_ { to_table: :user }
+
+```
+
+
+
+now we can go back into the terminal and run reals DB migrate do
 40:25
-migrate the database and there wasn't any errors so I think we did do that correctly so that's perfect so now I'll
+migrate the database
+
+
+
+```
+rails db:migrate
+
+```
+
+
+ and there wasn't any errors so I think we did do that correctly so that's perfect so now I'll
 40:32
-just restart the server with b/d and I'm going to quickly go and check out our
+just restart the server with
+
+
+```
+bin/dev
+
+```
+
+ and I'm going to quickly go and check out our
 40:38
 app models server. RB and oh yeah there's definitely something that we
 40:44
@@ -1041,7 +1113,15 @@ have to change here so right now it says server belongs to owner and in reals it
 40:50
 to look for an owner like an owner model but we only have a user model so to
 40:56
-switch that up we can say I think class name user so now it knows it's not
+switch that up we can say 
+
+
+```
+belongs_to :owner, class_name: "User"
+```
+
+
+I think class name user so now it knows it's not
 41:02
 looking for an owner model it's actually looking for a user model and now we're going to go over to user.rb and we're
 41:09
@@ -1063,11 +1143,64 @@ migration the foreign key is owner ID so I think we just say like owner ID possi
 41:58
 right here um yeah although we can totally
 42:03
-make sure that this works there might be something else that we have to add but I'm going to quickly verify this by stopping the server I'm
+make sure
+
+```
+
+
+class User < ApplicationRecord
+  # Include default devise modules. Others available are:
+  # :confirmable, :lockable, :timeoutable, :trackable and :omniauthable
+  devise :database_authenticatable, :registerable,
+         :recoverable, :rememberable, :validatable
+
+  before_validation :set_user_numbers, if: -> { !user_numbers.present? }
+
+  has_many :owned_servers, class_name: "Server", foreign_key: "owner_id"
+  has_one_attached :avatar
+private
+
+  def set_user_numbers
+    other_users_with_same_username = User.where("lower(username) like lower(?)", "%#{username}%")
+    self.user_numbers = other_users_with_same_username.count + 1
+  end
+end
+
+
+```
+
+
+
+
+
+
+
+
+ that this works there might be something else that we have to add but I'm going to quickly verify this by stopping the server I'm
 42:11
-going to clear this I'm going to go into rails console and I'm going to go to the last user and I'm going to try to load
+going to clear this I'm going to go into rails console `
+
+
+```
+rails c
+```
+
+```
+User.last
+```
+
+
+
+and I'm going to go to the last user and I'm going to try to load
 42:17
-up the own servers and see if we get an error so it looks like there's no error
+up the own servers and see if we get an error so 
+
+
+```
+User.last.owned_servers
+```
+
+ it looks like there's no error
 42:23
 but I think this actually does work although we're going to have to test this out by creating this server so I'm going to restart and go
 42:31
@@ -1121,7 +1254,20 @@ Indigo instead I mean it's not bad
 45:05
 right it's not terrible it actually does remind me of Discord now that I think about it I think that's the kind of the
 45:11
-theme that they go for and then what I was thinking is we're going to add a sidebar which will take up like a little
+theme that they go for
+
+
+
+```
+<div class="w-full min-h-screen bg-indigo-900 ">
+
+</div>
+
+
+```
+
+
+ and then what I was thinking is we're going to add a sidebar which will take up like a little
 45:16
 bit on the side and that's where we can have the button to create servers and also you know viewing all your servers
 45:23
@@ -1133,7 +1279,21 @@ render I'm going to call this sidebar now I'm we don't have to specifically
 45:40
 set the full path at least not yet because we're rendering this inside of the dashboard folder it's going to
 45:47
-already look for partials that are inside of the same folder uh in contrast to the layouts if
+already look for partials that are inside of the same folder
+
+
+```
+
+<div class="w-full min-h-screen bg-indigo-900 ">
+<%= render "sidebar" %>
+</div>
+
+```
+
+
+
+
+ uh in contrast to the layouts if
 45:54
 you render anything inside of the layouts application you have have to hardcode the full path otherwise it's
 45:59
@@ -1157,7 +1317,21 @@ and I'm going to give it a background just so we can make sure that it's coming 
 46:54
 see anything I think it's because we're just saying height full but we might as well say like Min height screen just
 47:02
-like we did for the other one so it actually shows up so if we do that inight screen boom now we totally do see
+like we did for the other one so it actually shows up so if we do that inight screen
+
+
+```
+
+<div class="w-80 min-h-screen bg-indigo-700 ">
+
+</div>
+
+```
+
+
+
+
+ boom now we totally do see
 47:09
 it we have this whole like sidebar and I think it is kind of a bit a bit large so
 47:15
@@ -1186,6 +1360,22 @@ styling I'm just going to make it so that at least the text is a little bit ligh
 a link although I might want to turn that into a button just cuz why not so
 48:29
 I'm going to add some padding some rounded and then we'll give it a nice background do blue background and boom
+
+
+```
+
+<div class="w-80 min-h-screen bg-indigo-700 ">
+<div class="flex justify-end w-full ">
+<%= link_to "Create server", new_server_path, class_"text-lg text-gray-100 p-4 bg-sky-300" %>
+</div>
+</div>
+
+```
+
+
+
+
+
 48:36
 now we have a nice little button to create a server and if we click on that it actually brings us to the new server
 48:42
