@@ -1323,14 +1323,6 @@ see anything I think it's because we're just saying height full but we might as 
 like we did for the other one so it actually shows up so if we do that inight screen
 
 
-```
-
-<div class="w-80 min-h-screen bg-indigo-700 ">
-
-</div>
-
-```
-
 
 
 
@@ -1400,7 +1392,31 @@ of it although that does some weird stuff right off the bat made things a lot sm
 49:33
 that at least not yet so I'll just leave it on the MX Auto we can always get back
 49:39
-to this by the way but let's check the flow so when you click create server it brings you to this page and yeah we
+to this by the way but let's check the flow so when you click create server it brings you to this page
+
+
+```
+<% content_for :title, "New server" %>
+
+<div class="md:w-2/3 w-full mx-auto  ">
+  <h1 class="font-bold text-4xl">New server</h1>
+
+  <%= render "form", server: @server %>
+
+  <%= link_to "Back to servers", servers_path, class: "w-full sm:w-auto text-center mt-2 sm:mt-0 sm:ml-2 rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
+</div>
+
+
+```
+
+
+
+
+
+
+
+
+ and yeah we
 49:45
 don't really have to think about styling it too much because we can always change this in a second but one thing is the
 49:51
@@ -1412,9 +1428,42 @@ so right away I'm going to go over to the serers form partial and I'm going to r
 50:10
 field reload and now we have this simplified server form which is just asking for the
 50:16
-name so if I wanted to say like this is my Indigo Tech server we should be able
+name 
+
+```
+
+<%= form_with(model: server, class: "contents") do |form| %>
+  <% if server.errors.any? %>
+    <div id="error_explanation" class="bg-red-50 text-red-500 px-3 py-2 font-medium rounded-md mt-3">
+      <h2><%= pluralize(server.errors.count, "error") %> prohibited this server from being saved:</h2>
+
+      <ul class="list-disc ml-6">
+        <% server.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="my-5">
+    <%= form.label :name %>
+    <%= form.text_field :name, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": server.errors[:name].none?, "border-red-400 focus:outline-red-600": server.errors[:name].any?}] %>
+  </div>
+
+  <div class="inline">
+    <%= form.submit class: "w-full sm:w-auto rounded-md px-3.5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white inline-block font-medium cursor-pointer" %>
+  </div>
+<% end %>
+
+
+```
+
+
+
+
+so if I wanted to say like this is my Indigo Tech server we should be able
 50:23
-to create it and right away we get an error owner must exist but I am I do exist so I guess there's a
+to create it and right away we get an `error owner must exist` but I am I do exist so I guess there's a
 50:30
 problem in the way that our code is or the way that we're creating the server
 50:35
@@ -1428,7 +1477,97 @@ we want to create it off of the current user you could say like current user. ow
 51:01
 method and I feel like this should work possible it might not let's see great
 51:09
-server it totally worked so we just created our first server and obviously
+server it totally worked so we just created our first server
+
+
+```
+
+class ServersController < ApplicationController
+  before_action :set_server, only: %i[ show edit update destroy ]
+
+  # GET /servers or /servers.json
+  def index
+    @servers = Server.all
+  end
+
+  # GET /servers/1 or /servers/1.json
+  def show
+  end
+
+  # GET /servers/new
+  def new
+    @server = Server.new
+  end
+
+  # GET /servers/1/edit
+  def edit
+  end
+
+  # POST /servers or /servers.json
+  def create
+    @server = current_user.owned_servers.new(server_params)
+
+    respond_to do |format|
+      if @server.save
+        format.html { redirect_to @server, notice: "Server was successfully created." }
+        format.json { render :show, status: :created, location: @server }
+      else
+        format.html { render :new, status: :unprocessable_entity }
+        format.json { render json: @server.errors, status: :unprocessable_entity }
+      end
+    end
+  end
+
+  # PATCH/PUT /servers/1 or /servers/1.json
+  def update
+    respond_to do |format|
+      if @server.update(server_params)
+        format.html { redirect_to @server, notice: "Server was successfully updated." }
+        format.json { render :show, status: :ok, location: @server }
+      else
+        format.html { render :edit, status: :unprocessable_entity }
+        format.json { render json: @server.errors, status: :unprocessable_entity }
+      end
+    end
+  end
+
+  # DELETE /servers/1 or /servers/1.json
+  def destroy
+    @server.destroy!
+
+    respond_to do |format|
+      format.html { redirect_to servers_path, status: :see_other, notice: "Server was successfully destroyed." }
+      format.json { head :no_content }
+    end
+  end
+
+  private
+    # Use callbacks to share common setup or constraints between actions.
+    def set_server
+      @server = Server.find(params.expect(:id))
+    end
+
+    # Only allow a list of trusted parameters through.
+    def server_params
+      params.expect(server: [ :name, :owner_id ])
+    end
+end
+ms.expect(server: [ :name, :owner_id ])
+    end
+end
+
+
+
+
+
+
+```
+
+
+
+
+
+ and obviously
 51:16
 with the scaffold we have all this like code that's not really important just
 51:21
@@ -1436,7 +1575,35 @@ yet but if we go back to the homepage uh we can work on rendering the servers an
 51:26
 then we can handle like cleaning up all of these pages to make this look a little bit
 51:31
-nicer but yeah first I want to keep it simple let's go over to the Views dashboard sidebar and let's render all
+nicer 
+
+
+```
+
+<div class="w-80 min-h-screen bg-indigo-700 ">
+  <div class="flex justify-end w-full ">
+    <%= link_to "Create server", new_server_path, class: "text-lg text-gray-100 p-4 bg-sky-300" %>
+  </div>
+
+  <div class="flex flex-col gap-2">
+
+    <% current_user.owned_servers.order(created_at: :desc).each do |server| %>
+
+      <div class="p-2 w-full bg-gray-600">
+        <span class="text-xl text-gray-100"><%= server.name %></span> 
+      </div>
+    <% end %>
+  </div>
+</div>
+
+
+
+
+
+
+```
+
+but yeah first I want to keep it simple let's go over to the Views dashboard sidebar and let's render all
 51:38
 of the servers that you own so I'm going to add a div a new div and let's add the flex
 51:44
