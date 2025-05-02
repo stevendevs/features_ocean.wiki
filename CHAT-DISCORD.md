@@ -1640,14 +1640,15 @@ button do margin top four and boom now we can see that this
 is our server that we created right here so I think that looks pretty cool
 53:27
 and obviously if we go create another server it would show up it should show up on top because we're sorting it so
-53:32
-let's create another one say like my Indigo music server and if I press create server go back to home boom now I
-53:39
-have two servers showing up on the left so that's already pretty fun we haven't
-53:45
-even added in any functionality except for creating
-53:51
-servers all right so now that we have this little simple sidebar set up we have the option to create a server just
+
+## turbo_frame 
+
+
+
+
+
+
+fso now that we have this little simple sidebar set up we have the option to create a server just
 53:58
 had an idea of one way that we could already clean up the UI of server form and everything and that's by using a
 54:05
