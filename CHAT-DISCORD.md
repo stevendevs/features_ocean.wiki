@@ -325,6 +325,50 @@ put a little nav bar `app/views/layout/application.html.erb`
 
 ```
 
+up correctly all right and it's totally working just like how I expected it so if we click home that would bring us
+17:04
+home and then what I was thinking is for right now I'll just add a little button to sign out so what we'll do is We'll
+17:10
+add a link to say sign out and this going to go to
+17:15
+destroy user session path this will destroy the user session and sign them
+17:21
+out and as far as styling I guess I'll just do like a
+17:26
+little let's do a gray background some
+17:32
+padding rounded although this is definitely extra we don't need all of this because I'm probably just going to get rid of this button anyways once we
+17:38
+continue in the series or continue in the video I guess and then what we're going to need to do is to make this actually create or to
+17:46
+make this send the correct request that device is expecting we have to change
+17:51
+the turbo method to send a delete request instead of the default get request that a link usually would send
+17:58
+so to do that I'm going to set the data to an object and then inside of that I'm
+18:04
+going to set turbo method to use delete as the request type that it's going to
+18:09
+
+
+send that's really all we need to do so if we go back in here and then click sign
+```
+
+
+<div class="w-full h-16 bg-gray-500 flex justify-center"> 
+  <div class="max-w-5xl w-full flex items-center justify-between"> 
+    <%= link_to "Home", root_path, class: "text-xl text-gray-100" %> 
+    <%= link_to "Sign out", destroy_user_session_path, 
+        method: :delete, 
+        class: "text-xl text-gray-100",
+        data: { turbo_method: :delete } %> 
+  </div> 
+</div>
+
+
+```
+
+
 out it actually did sign us out successfully as you can see on the alert
 18:20
 although the sign out button is still there that's just because we haven't put any like double check that you that we
@@ -333,6 +377,25 @@ only show this to users that are signed in but we can quickly add that by adding
 18:33
 if current user and then we reload we'll see that the button is not there because it's
 18:38
+
+
+```
+
+
+<div class="w-full h-16 bg-gray-500 flex justify-center"> 
+  <div class="max-w-5xl w-full flex items-center justify-between"> 
+    <%= link_to "Home", root_path, class: "text-xl text-gray-100" %> 
+    <%= link_to "Sign out", destroy_user_session_path, 
+        method: :delete, 
+        class: "text-xl text-gray-100",
+        data: { turbo_method: :delete } if current_user %> 
+  </div> 
+</div>
+
+
+```
+
+
 only going to show up if there is a current user that's signed
 18:44
 in all right so the next thing that I'm going to do is I'm going to extend the
@@ -349,7 +412,26 @@ that is go into our code and let's go over to the controllers and let's just go 
 19:22
 going to add a before action at the top so we say before action authenticate
 19:27
-user just like this and that means that any controller or action inside of our
+user just like this
+
+
+```
+class ApplicationController < ActionController::Base
+  
+  before_action :authenticate_user!
+  
+  # Only allow modern browsers supporting webp images, web push, badges, import maps, CSS nesting, and CSS :has.
+  allow_browser versions: :modern
+end
+
+
+
+```
+
+
+
+
+ and that means that any controller or action inside of our
 19:33
 reals app will now be restricted to only signed in users so if you're not signed in it's going to redirect you to the
 19:40
@@ -361,9 +443,7 @@ brings us to the login page so now that we're here I'm going to go over to the s
 19:59
 and I'm actually going to modify this to allow a username field as well as the
 20:04
-email so to do this we have to add to the permitted parameters for
-20:11
-device so I'm just going to look that up real quick because probably the easiest way to find that
+email so to do this we have to add to the `permitted parameters for device `so I'm just going to look that up real quick because probably the easiest way to find that
 20:17
 answer let's look up add device username and this guy seems to have a good
 20:23
@@ -377,6 +457,8 @@ actually I'll just copy all this code and drop it into our application controlle
 20:47
 going on all right so now that we have the code in the controller what we're doing is we're saying a before action we
 20:54
+
+
 are doing this custom method that we created but we're only doing it if fits the the device controller so we're not
 21:01
 going to run this on like every action in our app because that's not really necessary it's only needed if it is the
@@ -390,6 +472,21 @@ controller can access this method but if it was inside of a private they would n
 just get blocked off so you need to make sure it's only in protected not in private if you're going to have any private methods just make sure to put it
 21:34
 underneath like that but right now we don't need any private methods and yeah
+
+```
+ before_action :configure_permitted_parameters, if: :devise_controller?
+
+  protected
+
+  def configure_permitted_parameters
+    devise_parameter_sanitizer.permit(:sign_up, keys: [:name])
+    devise_parameter_sanitizer.permit(:account_update, keys: [:name])
+  end
+
+
+
+```
+
 21:41
 not at this point so now I'm going to check out the code inside of our method so what we're doing is we're permitting
 21:48
@@ -401,7 +498,33 @@ then account update is when you're updating the account and now we can set the k
 22:07
 really you just have to add any additional keys that aren't the initial keys so for us we're going to have a
 22:13
-username so I'm going to replace the name with username and now this is what the final code looks like so we're
+username so I'm going to replace the name with username and now this is what the final code looks like
+
+
+```
+class ApplicationController < ActionController::Base
+  before_action :authenticate_user!
+  # Only allow modern browsers supporting webp images, web push, badges, import maps, CSS nesting, and CSS :has.
+  allow_browser versions: :modern
+
+  before_action :configure_permitted_parameters, if: :devise_controller?
+
+  protected
+
+  def configure_permitted_parameters
+    devise_parameter_sanitizer.permit(:sign_up, keys: [:username])
+    devise_parameter_sanitizer.permit(:account_update, keys: [:username, :avatar])
+  end
+end
+```
+
+
+
+
+
+
+
+ so we're
 22:19
 running this before action which is going to configure our additional settings to set the username now
 22:26
@@ -431,13 +554,35 @@ integer and then we're going to have to figure out some way to validate this to 
 23:40
 right now I think this looks pretty good so we're going to add these two Fields the username and the user
 23:46
-numbers and after we've done that oh yeah if you want to check out the migration make sure that everything is
+numbers
+```
+rails g migration g migration add_username_to_user username:string user_numbers:integer 
+```
+
+
+ and after we've done that oh yeah if you want to check out the migration make sure that everything is
 23:52
-correct you can just C that file real quick and see what we're adding so we're adding a new column there actually two
+correct you can just C that file real quick and see what we're adding
+
+```
+ cat
+
+```
+ so we're adding a new column there actually two
 23:59
 new columns to the user table we have the username and the user numbers so that looks good to me now we can just do
 24:06
-ldb migrate to migrate the database and we can restart the
+ldb migrate to migrate the database 
+
+```
+rails db:migrate
+
+
+```
+
+
+
+and we can restart the
 24:13
 server all right and I'm going to go back to our code and still nothing is different but we have the whole setup to
 24:21
@@ -457,13 +602,42 @@ field and we don't need autofocus because autofocus is usually just for the firs
 25:06
 which you know form which field to snap onto when it's loading the page we're also going to change autocomplete to
 25:13
-username and that's really all we have to do that looks pretty good we can reload and now you'll see that we have
+username and that's really all we have to do that looks pretty good
+
+
+```
+      <div class="field mb-4">
+          <%= f.label :username, class: "mb-2 text-lg" %><br />
+          <%= f.text_field :username, autocomplete: "username", class: "w-full rounded-lg bg-gray-50" %>
+        </div>
+
+
+```
+
+
+
+
+ we can reload and now you'll see that we have
 25:19
 the username field on our form so that's awesome and then if you want to make sure that the uh user settings page also
 25:27
 has that we can go go ahead and copy this field over to registrations edit real quick just like that and now you'll
 25:34
-be good to go for signing up and also editing the accounts so what I'll do is I'll come in
+be good to go for signing up and also editing the accounts 
+
+
+
+```
+      <div class="field mb-4">
+          <%= f.label :username, class: "mb-2 text-lg" %><br />
+          <%= f.text_field :username, autocomplete: "username", class: "w-full rounded-lg bg-gray-50" %>
+        </div>
+
+
+```
+
+
+so what I'll do is I'll come in
 25:39
 here and I'm going to test this out by creating a new
 25:47
