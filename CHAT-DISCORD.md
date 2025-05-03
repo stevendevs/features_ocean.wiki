@@ -2256,15 +2256,52 @@ will probably have is a name and then it is going to belong to a
 1:09:01
 server so we can add server belongs to and really I think that's all we
 1:09:07
-really need to do right now so we can press enter to generate this scaffold
+really need to do right now 
+
+
+```
+
+rails g scaffold server/channel name server:belongs:to
+
+```
+
+
+so we can press enter to generate this scaffold
 1:09:12
 now one thing it's going to ask is if you want to overwrite your existing server model and we don't want to do that so you want to type n for no so
 1:09:20
 it's not going to mess with your existing server model but it's going to generate everything else
+
+
+```
+
+no
+
+```
+
+
+
+
+
 1:09:26
 all right and then let's just migrate the database with reals DB migrate and
 1:09:31
-boom we now have server channels in our app so I'm going to restart the server
+boom we now have server channels in our app 
+
+
+
+```
+
+rails db:migrate
+
+```
+
+
+
+
+
+
+so I'm going to restart the server
 1:09:37
 and I'm actually going to go into the code real quick and just take a look at our new model so if we go to app models
 1:09:43
@@ -2277,6 +2314,19 @@ so usually when you do a scaffold uh the model that you generate has the associa
 belongs to a server but the model that is the parent like the server model doesn't know about the children yet so
 1:10:09
 we actually want to add it has many and let's just say it has many
+`app\models\server.rb`
+```
+
+
+class Server < ApplicationRecord
+  belongs_to :owner, class_name: "User"
+"server_id"
+end
+```
+
+
+
+
 1:10:14
 channels but because the class name is not just channel it's actually server Channel we have to specify our class
 1:10:21
@@ -2287,10 +2337,30 @@ Channel and we might have to set foring
 key uh just to server ID
 1:10:40
 possibly although I think this should be fine all right cool so now that we got that set up let's go back into our app
+
+
+
+
+```
+class Server < ApplicationRecord
+  belongs_to :owner, class_name: "User"
+  has_many :channel, class_name: "Server::Channel", foreign_key: "server_id"
+end
+
+```
+
+
+
 1:10:47
 and what we'll probably do I guess I guess kind of what I'm thinking is just adding another sidebar cuz we need some
 1:10:54
-option to create channel so it would be very similar to the one that we already
+option to 
+
+### create channel
+
+
+
+ so it would be very similar to the one that we already
 1:11:00
 created so let me see how I could add that if I go over to let's go to the
 1:11:06
