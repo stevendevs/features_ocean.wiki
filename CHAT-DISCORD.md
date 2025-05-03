@@ -1959,15 +1959,47 @@ turbo frame the rest of the content on the page did not get updated when we navi
 59:20
 the same time we don't get to see our new server on the left so one way that we can get around that is is by going
 59:27
-back to the dashboard and what we can do is we can set Target top on the turbo
+back to the dashboard and what we can do is we can set `Target top`on the turbo
 59:33
-frame which means all the requests inside of the turbo frame will automatically Target the top level of
+frame
+
+
+```
+
+
+
+<%= turbo_frame_tag :dashboard, target: "_top" %>
+
+```
+
+
+
+
+ which means all the requests inside of the turbo frame will automatically Target the top level of
 59:39
 our app which means it would when you submit a request and it redirects it's going to redirect the whole page so it
 59:45
 kind of gets rid of like the reason why you might use a turbo frame but at the same time this
 59:52
-will work really well because then we can you know click create server have our form pop up but then if we do need
+will work really well
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ because then we can you know click create server have our form pop up but then if we do need
 59:58
 to create a server do that create server 4 boom now we get it updated on the left so I think
 1:00:04
@@ -2031,7 +2063,14 @@ would actually bring you to the show page of the server I'm going go ahead and r
 1:03:15
 now you even notice we have the cursor because uh these are links so if we click on it it actually brings us to the
 1:03:22
-server but what we probably want to do is just like how we added the turbo frame for the create button
+server 
+`app\views\dashboard\_sidebar.html.erb`
+```
+<%= link_to server do %>
+
+```
+
+`but what we probably want to do is just like how we added the turbo frame for the create button`
 1:03:28
 we'll probably do the same thing for the server so when you click server it doesn't actually rerender the whole page it just puts it over here in this turbo
 1:03:35
@@ -2039,7 +2078,18 @@ frame so to do that we can just take the same data attribute from our create
 1:03:41
 server link and add this to our link to I'm going to add a comma here and
 1:03:47
-then we'll do this data turbo frame dashboard and now back on actually over
+then we'll do this data turbo frame dashboard
+
+
+```
+<%= link_to server,  data: {turbo_frame: :dashboard}  do %>
+
+```
+
+
+
+
+ and now back on actually over
 1:03:53
 on the servers show page we need to add the matching turbo frame so that when you make the request it knows to replace
 1:04:01
@@ -2047,7 +2097,42 @@ the content with the matching turbo frame content so we're just going to wrap al
 1:04:07
 turbo frame with the same name as the one from the dashboard which is just
 1:04:12
-dashboard so me wrap all this code reload and now when we click boom
+dashboard so me wrap all this code reload
+
+`app\views\servers\show.html.erb`
+```
+
+<% content_for :title, "Showing server" %>
+
+<%= turbo_frame_tag :dashboard do %>
+
+
+
+<div class="flex">
+<%= render "sidebar" %>
+<div class="md:w-2/3 w-full">
+  <% if notice.present? %>
+    <p class="py-2 px-3 bg-green-50 mb-5 text-green-500 font-medium rounded-md inline-block" id="notice"><%= notice %></p>
+  <% end %>
+
+  <h1 class="font-bold  p-4 text-2xl"> 
+  <%= @server.name %>
+   </h1>
+
+
+</div>
+
+</div>
+  <% end %>
+
+
+
+```
+
+
+
+
+ and now when we click boom
 1:04:19
 it actually pops up the server when you click on the server so that's already really cool although obviously this show
 1:04:27
