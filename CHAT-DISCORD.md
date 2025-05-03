@@ -2152,6 +2152,36 @@ for what we're going to show on that server page so let's just start with the wi
 1:05:10
 screen I just want to verify that this is showing up so I'm going to do a little basic kind of thing and then
 1:05:17
+`turbo_frame_tag :dashboard` para  server show @server.name
+
+```
+<% content_for :title, "Showing server" %>
+
+<%= turbo_frame_tag :dashboard do %>
+
+
+
+<div class="flex">
+<%= render "sidebar" %>
+<div class="md:w-2/3 w-full">
+  <% if notice.present? %>
+    <p class="py-2 px-3 bg-green-50 mb-5 text-green-500 font-medium rounded-md inline-block" id="notice"><%= notice %></p>
+  <% end %>
+
+  <h1 class="font-bold  p-4 text-2xl"> 
+  <%= @server.name %>
+   </h1>
+
+
+</div>
+
+</div>
+  <% end %>
+
+
+```
+
+ 
 we'll add do H1 for the title and we can put the name of the server here
 1:05:27
 so I'm just going to render using embedded Ruby we're going to say the server. name so now we can
@@ -2162,7 +2192,13 @@ it so yeah one thing I might do is we can Center that text real quick doing
 1:05:47
 text Center and boom now we could totally tell that we're on the right server room
 1:05:56
-U we can even add some padding we want all right so let's get to the next thing which is in Discord inside of your
+U we can even add some padding we want all right 
+
+## Channels
+
+
+
+so let's get to the next thing which is in Discord inside of your
 1:06:04
 servers you're going to have channels so you're going to be able to create channels for the servers and then those
 1:06:11
