@@ -1827,14 +1827,11 @@ inside of a turbo frame so when we click create new server it actually renders i
 right here ins inside of dashboard 
 
 
+`app\controllers\servers_controller.rb`
 
 
 
-
-```
-
-
-<% content_for :title, "New server" %>
+```<% content_for :title, "New server" %>
 <%= turbo_frame_tag :dashboard do  %>
   <div class="w-full flex justify-center bg-lime-500">
 <div class="max-w-2xl w-full ">
@@ -1846,8 +1843,6 @@ right here ins inside of dashboard
 </div>
 </div>
 <%  end%>
-
-
 
 ```
 
