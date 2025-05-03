@@ -1431,14 +1431,13 @@ field reload and now we have this simplified server form which is just asking fo
 name 
 
 ```
-
-<%= form_with(model: server, class: "contents") do |form| %>
-  <% if server.errors.any? %>
+<%= form_with(model: server_channel, class: "contents") do |form| %>
+  <% if server_channel.errors.any? %>
     <div id="error_explanation" class="bg-red-50 text-red-500 px-3 py-2 font-medium rounded-md mt-3">
-      <h2><%= pluralize(server.errors.count, "error") %> prohibited this server from being saved:</h2>
+      <h2><%= pluralize(server_channel.errors.count, "error") %> prohibited this server_channel from being saved:</h2>
 
       <ul class="list-disc ml-6">
-        <% server.errors.each do |error| %>
+        <% server_channel.errors.each do |error| %>
           <li><%= error.full_message %></li>
         <% end %>
       </ul>
@@ -1447,14 +1446,13 @@ name
 
   <div class="my-5">
     <%= form.label :name %>
-    <%= form.text_field :name, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": server.errors[:name].none?, "border-red-400 focus:outline-red-600": server.errors[:name].any?}] %>
+    <%= form.text_field :name, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": server_channel.errors[:name].none?, "border-red-400 focus:outline-red-600": server_channel.errors[:name].any?}] %>
   </div>
-
+  
   <div class="inline">
     <%= form.submit class: "w-full sm:w-auto rounded-md px-3.5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white inline-block font-medium cursor-pointer" %>
   </div>
 <% end %>
-
 
 ```
 
@@ -1469,7 +1467,44 @@ problem in the way that our code is or the way that we're creating the server
 50:35
 in the controller so let's go over there and check that out so let's go to the
 50:41
-app controllers servers controller and I just want to take a look at the create
+app controllers servers controller
+
+
+```
+
+
+
+
+
+
+
+
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ and I just want to take a look at the create
 50:46
 action because this is where we're creating the server and yeah right now we're just creating the server straight up by saying server. new instead of that
 50:54
@@ -1638,6 +1673,53 @@ gray so it sticks out and yeah that's not bad I guess but you know what I want t
 button do margin top four and boom now we can see that this
 53:20
 is our server that we created right here so I think that looks pretty cool
+
+
+
+
+```
+
+<div class="w-80 min-h-screen bg-indigo-700 ">
+
+<div class="flex justify-end w-full ">
+<%= link_to "Create server",
+ new_server_path,
+  class: "text-white bg-red-700 hover:bg-green-800 focus:outline-none focus:ring-4 focus:ring-green-300 font-medium rounded-full text-sm px-5 py-2.5 text-center me-2 mb-2 dark:bg-green-600 dark:hover:bg-green-700 dark:focus:ring-green-800 my-6",
+    data: {turbo_frame: :dashboard} %>
+</div>
+
+  <div class="flex flex-col gap-2">
+
+    <% current_user.owned_servers.order(created_at: :desc).each do |server| %>
+<%= link_to server,  data: {turbo_frame: :dashboard}  do %>
+      <div class="p-2 w-full bg-gray-600">
+        <span class="text-xl text-gray-100 my-8"><%= server.name %></span> 
+      </div>
+    <% end %>
+     <% end %>
+ 
+  </div>
+</div>
+
+
+
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 53:27
 and obviously if we go create another server it would show up it should show up on top because we're sorting it so
 
@@ -1646,13 +1728,13 @@ and obviously if we go create another server it would show up it should show up 
 
 
 
-
+`app\views\dashboard\show.html.erb`
 
 fso now that we have this little simple sidebar set up we have the option to create a server just
 53:58
 had an idea of one way that we could already clean up the UI of server form and everything and that's by using a
 54:05
-feature in hot wire called a turbo frame so if we put a turbo frame on our page
+feature in `hotwire` called a turbo frame so if we put a turbo frame on our page
 54:12
 what we can do is when we click create server instead of refreshing the whole page going to a new route we can just
 54:18
@@ -1666,13 +1748,67 @@ dashboard I'm also going to add a flex class on this top level div just so that
 54:41
 it positions the Side Bar on the left and the dashboard turbo frame on the right and if we reload we shouldn't see
 54:47
-any difference and now to get this button to actually trigger the request inside the
+any difference
+
+
+
+```
+
+
+
+<div class="w-full min-h-screen bg-indigo-900  flex">
+<%= render "sidebar" %>
+
+<div class="w-full flex flex-col">
+<%= turbo_frame_tag :dashboard, target: "_top" %>
+</div>
+
+
+```
+
+
+
+ and now to get this button to actually trigger the request inside the
 54:54
 turbo frame we have to go over to the side bar let's go to this link and I'm
 54:59
 going to add a data key and I'm going to set the turbo frame to
 55:05
-dashboard so now when we make the request it is going to uh send the request and now you'll
+dashboard 
+
+
+`app\views\dashboard\_sidebar.html.erb`
+```
+<div class="w-80 min-h-screen bg-indigo-700 ">
+
+<div class="flex justify-end w-full ">
+<%= link_to "Create server",
+ new_server_path,
+  class: "text-white bg-red-700 hover:bg-green-800 focus:outline-none focus:ring-4 focus:ring-green-300 font-medium rounded-full text-sm px-5 py-2.5 text-center me-2 mb-2 dark:bg-green-600 dark:hover:bg-green-700 dark:focus:ring-green-800 my-6",
+    data: {turbo_frame: :dashboard} %>
+</div>
+
+  <div class="flex flex-col gap-2">
+
+    <% current_user.owned_servers.order(created_at: :desc).each do |server| %>
+<%= link_to server,  data: {turbo_frame: :dashboard}  do %>
+      <div class="p-2 w-full bg-gray-600">
+        <span class="text-xl text-gray-100 my-8"><%= server.name %></span> 
+      </div>
+    <% end %>
+     <% end %>
+ 
+  </div>
+</div>
+
+
+
+```
+
+
+
+
+so now when we make the request it is going to uh send the request and now you'll
 55:12
 notice that when we click the create server button it doesn't redirect the whole page but we do get this content
 55:17
@@ -1688,7 +1824,41 @@ so I have to add do and I can end it out here and now we've wrapped that form
 55:50
 inside of a turbo frame so when we click create new server it actually renders it
 55:55
-right here ins inside of dashboard so that's pretty awesome although The Styling does get messed up so I think
+right here ins inside of dashboard 
+
+
+
+
+
+
+```
+
+
+<% content_for :title, "New server" %>
+<%= turbo_frame_tag :dashboard do  %>
+  <div class="w-full flex justify-center bg-lime-500">
+<div class="max-w-2xl w-full ">
+  <h1 class="font-bold text-4xl">New server</h1>
+
+  <%= render "form", server: @server %>
+
+  <%= link_to "Back to servers", root_path, class: "w-full sm:w-auto text-center mt-2 sm:mt-0 sm:ml-2 rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
+</div>
+</div>
+<%  end%>
+
+
+
+```
+
+
+
+
+
+
+
+
+so that's pretty awesome although The Styling does get messed up so I think
 56:02
 I'm going to change the styling on this div to just use like a fixed width so we
 56:08
@@ -1712,17 +1882,28 @@ pretty cool then what we could probably do is change this back button to cancel
 57:11
 and instead of going back to servers page because as you can see that causes an error because it's just going back to
 57:16
-the servers index we actually want this back button to go back to the dashboard page so it'll just reset the serbo frame
+`the servers index we actually want this back button to go back to the dashboard page so it'll just reset the serbo frame
 57:22
-to an empty frame so to do that I'll go to the new page and then down here at this back to servers going change this
+to an empty frame` so to do that I'll go to the new page and then down here at this back to servers going change this
 57:29
 to cancel and I'm going to set this to just I'll do the root path that should
 57:35
 work now when we press cancel it just actually cancels out the server but if we want to create the
 57:43
-server boom we can create it although again it doesn't go to the right place
+server boom we can create it
+
+```
+ <%= link_to "Back to servers", root_path, class: "w-full sm:w-auto text-center mt-2 sm:mt-0 sm:ml-2 rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
+
+
+```
+
+
+
+
+ although again `it doesn't go to the right place`
 57:49
-we actually get content missing error because it's trying to redirect to the server's index and that's because in the
+`we actually get content missing error` because it's trying to redirect to the server's index and that's because in the
 57:56
 controllers how we're handling the create action so I'm going to go over to the app controllers servers controller
 58:03
@@ -1742,9 +1923,40 @@ expecting you to return some format so I'm actually just going to remove that
 58:45
 and then for the else let's just leave render new this and I'll get rid of the format
 58:53
-HTML and format Json and it should work a lot better now so if I go back to home
+HTML and format Json and it should work a lot better now 
+
+
+
+```
+
+  # POST /servers or /servers.json
+  def create
+    @server = current_user.owned_servers.new(server_params)
+
+      if @server.save
+redirect_to root_path
+      else
+  render :new, status: :unprocessable_entity
+
+      end
+  
+  end
+
+
+
+```
+
+
+
+
+
+
+
+
+
+so if I go back to home
 59:00
-create another server press create boom now it goes back to the dashboard and everything kind of works out right the
+create another server press create  boom now it goes back to the dashboard and everything kind of works out right the
 59:07
 only thing is on the left side I don't see the new server and that's because since we were navigating inside of a
 59:13
