@@ -2557,7 +2557,38 @@ click new server I'm going to try to create server and oh look so it did it redi
 1:17:30
 turbo frame but it didn't pop up the new server here so actually that wasn't right adding Target top but I think we
 1:17:36
-can add data turbo frame top and it has that same kind of
+can add data turbo frame top
+
+```
+
+<%= form_with(model: server, class: "contents", data: { turbo_frame: "_top"}) do |form| %>
+  <% if server.errors.any? %>
+    <div id="error_explanation" class="bg-red-50 text-red-500 px-3 py-2 font-medium rounded-md mt-3">
+      <h2><%= pluralize(server.errors.count, "error") %> prohibited this server from being saved:</h2>
+
+      <ul class="list-disc ml-6">
+        <% server.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="my-5">
+    <%= form.label :name %>
+    <%= form.text_field :name, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": server.errors[:name].none?, "border-red-400 focus:outline-red-600": server.errors[:name].any?}] %>
+  </div>
+
+  <div class="inline">
+    <%= form.submit class: "w-full sm:w-auto rounded-md px-3.5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white inline-block font-medium cursor-pointer" %>
+  </div>
+<% end %>
+
+
+```
+
+
+ and it has that same kind of
 1:17:44
 result we do it like this so it's going to navigate the full page so if I do
 1:17:50
@@ -2569,7 +2600,14 @@ we actually navigated to that was interesting because we
 1:18:07
 navigated back to the main page but we might actually want to navigate to the server but we can always handle that
 1:18:13
-later I don't think that's a big deal right now let's just make sure that this create channel is working so if I click
+later I don't think that's a big deal right now
+
+
+
+### turbo frame to channels
+
+`app\views\servers\new.html.erb`
+ let's just make sure that this create channel is working so if I click
 1:18:19
 create channel boom now we do get the turbo frame is navigating but we don't
 1:18:24
@@ -2583,7 +2621,29 @@ a turbo frame do turbo frame tag
 1:18:48
 dashboard just the same matching turbo frame I'm going to close this out so now
 1:18:55
-we can click here create the new channel and then we could also fix that back button so that it's it's not just
+we can click here create the new channel 
+
+```
+<% content_for :title, "New channel" %>
+ <%= turbo_frame_tag :dashboard do  %>
+<div class="md:w-2/3 w-full">
+  <h1 class="font-bold text-4xl">New channel</h1>
+
+  <%= render "form", server_channel: @server_channel %>
+
+  <%= link_to "Cancel", rotante, class: "w-full sm:w-auto text-center mt-2 sm:mt-0 sm:ml-2 rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
+</div>
+ <% end  %>
+
+```
+
+
+
+### back button
+
+
+
+and then we could also fix that back button so that it's it's not just
 1:19:03
 going back to channels we could say like cancel and then we'll just go back to the server
 1:19:10
@@ -2593,11 +2653,11 @@ out technically it should work but for whatever reason it's not me click cancel 
 1:19:25
 it's going to the right
 1:19:31
-place oh maybe we don't have server defined in the controller let me go over
+place oh maybe `we don't have server defined in the controller let me go over
 1:19:36
 to app controllers and then servers channels and let's see if we even have server
 1:19:42
-toin yeah we don't have any code setting the server so that's something we have to do right away so I'm going to add a
+toin yeah we don't have any code setting the server` so that's something we have to do right away so I'm going to add a
 1:19:47
 before action to the very top and I'll say set server because since we have that server ID getting passed in
 1:19:55
