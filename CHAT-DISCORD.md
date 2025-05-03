@@ -2366,7 +2366,11 @@ created so let me see how I could add that if I go over to let's go to the
 1:11:06
 server show page so I'm going go to the app views servers in the show page and
 1:11:13
-then what we'll do I'm going to add another div around
+then
+`app\views\servers\_sidebar.html.erb`
+
+
+ what we'll do I'm going to add another div around
 1:11:19
 our content I'm going to make this Flex so that it positions the items
 1:11:25
@@ -2386,11 +2390,52 @@ back to the dashboard sidebar and I'll just copy this code it's actually way dif
 1:12:10
 because we're not going to be rendering the own servers uh I just didn't really feel
 1:12:16
-like doing all this work so now for the link to create server I'm going to
+like doing all this work 
+
+
+```
+
+<div class="w-80 min-h-screen bg-indigo-700 ">
+
+<div class="flex justify-end w-full ">
+<%= link_to "Create channel", new_server_channel_path(@server),  data: {turbo_frame: :dashboard} , class: "text-white bg-red-700 hover:bg-green-800 focus:outline-none focus:ring-4 focus:ring-green-300 font-medium rounded-full text-sm px-5 py-2.5 text-center me-2 mb-2 dark:bg-green-600 dark:hover:bg-green-700 dark:focus:ring-green-800 my-6" %>
+
+</div>
+
+  <div class="flex flex-col gap-2">
+
+  </div>
+</div>
+
+
+```
+
+so now for the link to create server I'm going to
 1:12:22
-change that to create channel and then for the path it's going to
+change that to 
+
+
+
+### create channel and then for the path 
+
+
+
+
+it's going to
 1:12:28
-be it's going to be namespace that's one thing to realize so it's going to be new server undor Channel path and then we
+be it's going to be namespace
+`config\routes.rb`
+```
+ resources :servers do
+    scope module: :servers do
+      resources :channels
+
+        end
+      end
+
+```
+
+ that's one thing to realize so it's going to be new server undor Channel path and `then we
 1:12:35
 have to pass in the server so we have that server instance variable right
 1:12:42
@@ -2398,7 +2443,7 @@ here and as far as the turbo frame we're actually already inside of the turbo
 1:12:49
 Turbo frame on that show page so we don't even need to specify it here it should already node to navigate that so
 1:12:57
-now when we click okay that looks pretty cool so we get that secondary sidebar that pops out and one thing we might
+now when we click okay that looks pretty cool` so we get that secondary sidebar that pops out and one thing we might
 1:13:04
 want to do is make it a slightly different color just so we know that it's a different sidebar so I'm going to
 1:13:09
@@ -2432,7 +2477,15 @@ nent routing plus the scoped module namespace so I'm just going to go ahead
 1:14:37
 and go back to our server show page click create and now we actually get a
 1:14:44
-new error uninitialized constant servers H so let me go and check out our
+### new error uninitialized constant servers
+`app\controllers\servers\channels_controller.rb`
+
+
+```
+class Servers::ChannelsController < ApplicationController
+
+```
+  so let me go and check out our
 1:14:51
 controller code let's see what the scaffold generated so if we go to app controllers oh we have a server I
 1:14:58
@@ -2446,7 +2499,11 @@ I guess I forgot the S inside of the scaffold which that could have caused some 
 1:15:24
 again again all right now we're missing the template because I think on the views it also has the wrong name so I'm
 1:15:31
-going to go over to app views and oh look yeah look at that so
+going to go over to app views and oh look yeah 
+
+`app\views\servers\_server.html.erb`
+
+look at that so
 1:15:36
 we have two folders We have a server singular folder and we have a servers folder but I actually just wanted only
 1:15:44
@@ -2456,9 +2513,17 @@ folder which looks like we can and then I'll just delete the singular server fol
 1:15:56
 boom and that should fix all those issues yep just like that the URL is correct because it's namespaced so it's
 1:16:02
+
+### ordanice frame to add channels 
+
 going to be the server this is the ID which is going to allow us to look up that server and then we're going to be
 1:16:08
-able to create the channel for the server this is really cool it does look
+able to create the channel for the server this is really cool
+`app\views\dashboard\show.html.erb`
+
+<%= turbo_frame_tag :dashboard %>
+
+ it does look
 1:16:13
 like when we click the link for whatever reason it's not triggering it in the
 1:16:18
@@ -2468,6 +2533,12 @@ the turbo frame dashboard show page so if I go to dashboard show page yeah we
 1:16:31
 have Target top which means when you click a link inside of it it's not going to navigate the turbo frame anymore it's
 1:16:36
+
+
+
+`app\views\servers\_form.html.erb`
+
+
 actually going to navigate the top of the page so we actually want to get rid of this and instead we want to add Target
 1:16:45
 top to like the reason that we even had that there was because when we were messing
